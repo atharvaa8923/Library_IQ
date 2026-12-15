@@ -1,0 +1,59 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: libraryiq-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set in .env}
+      MYSQL_DATABASE: library_ops
+      MYSQL_USER: ${MYSQL_USER:-library}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set in .env}
+    command: ["--log-bin-trust-function-creators=1", "--local-infile=1"]
+    ports: ["127.0.0.1:3306:3306"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 5s
+      retries: 30
+
+  mongo:
+    image: mongo:7
+    container_name: libraryiq-mongo
+    ports: ["127.0.0.1:27017:27017"]
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 30
+
+  postgres:
+    image: postgres:16
+    container_name: libraryiq-postgres
+    environment:
+      POSTGRES_DB: library_dw
+      POSTGRES_USER: ${PG_USER:-library}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set in .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U library -d library_dw"]
+      interval: 5s
+      retries: 30
+
+  # Local Llama inference. Alternatively install Ollama natively (https://ollama.com)
+  # and leave this service stopped:  docker compose up -d mysql mongo postgres
+  ollama:
+    image: ollama/ollama:latest
+    container_name: libraryiq-ollama
+    ports: ["127.0.0.1:11434:11434"]
+    volumes:
+      - ollama_data:/root/.ollama
+    profiles: ["llm"]
+
+volumes:
+  mysql_data:
+  mongo_data:
+  pg_data:
+  ollama_data:

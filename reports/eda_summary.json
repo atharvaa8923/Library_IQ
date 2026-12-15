@@ -1,0 +1,92 @@
+{
+  "total_physical_loans": 47206,
+  "total_digital": 7235,
+  "digital_share_first_6m": 0.095,
+  "digital_share_last_6m": 0.159,
+  "top_branch_per_capita": {
+    "branch_code": "BR005",
+    "branch_name": "Millbrook Library",
+    "checkouts": 3276.0,
+    "per_1000": 142.4
+  },
+  "bottom_branch_per_capita": {
+    "branch_code": "BR001",
+    "branch_name": "Central Library",
+    "checkouts": 10982.0,
+    "per_1000": 60.3
+  },
+  "highest_turnover_category": {
+    "category": "Science Fiction & Fantasy",
+    "checkouts": 3369.0,
+    "copies": 167,
+    "turnover": 20.17,
+    "holds_per_copy": 1.28
+  },
+  "lowest_turnover_category": {
+    "category": "Local History",
+    "checkouts": 47.0,
+    "copies": 9,
+    "turnover": 5.22,
+    "holds_per_copy": 0.0
+  },
+  "most_negative_branch": "BR003",
+  "programs": [
+    {
+      "program_category": "Early Literacy",
+      "attendance": 4155.0,
+      "fill": 75.6,
+      "score": 4.37,
+      "cost_pp": 10.57
+    },
+    {
+      "program_category": "STEM",
+      "attendance": 2267.0,
+      "fill": 55.1,
+      "score": 4.33,
+      "cost_pp": 15.66
+    },
+    {
+      "program_category": "Culture",
+      "attendance": 2052.0,
+      "fill": 54.7,
+      "score": 3.93,
+      "cost_pp": 13.64
+    },
+    {
+      "program_category": "Wellbeing",
+      "attendance": 991.0,
+      "fill": 56.5,
+      "score": 3.98,
+      "cost_pp": 16.08
+    },
+    {
+      "program_category": "Learning Support",
+      "attendance": 963.0,
+      "fill": 58.2,
+      "score": 3.88,
+      "cost_pp": 12.06
+    },
+    {
+      "program_category": "Digital Inclusion",
+      "attendance": 933.0,
+      "fill": 55.6,
+      "score": 4.01,
+      "cost_pp": 15.48
+    },
+    {
+      "program_category": "Adult Learning",
+      "attendance": 874.0,
+      "fill": 56.8,
+      "score": 3.86,
+      "cost_pp": 14.45
+    },
+    {
+      "program_category": "Employment",
+      "attendance": 784.0,
+      "fill": 41.0,
+      "score": 3.89,
+      "cost_pp": 22.94
+    }
+  ],
+  "corr_no_internet_vs_digital_use": 0.06
+}

@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-10-30",
+  "cutoff": "2026-07-02",
+  "horizon_days": 120,
+  "train_rows": 2669,
+  "lapse_rate": 0.251,
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.779,
+      "precision_lapsed": 0.44,
+      "recall_lapsed": 0.726,
+      "accuracy": 0.699,
+      "confusion_matrix": [
+        [
+          345,
+          155
+        ],
+        [
+          46,
+          122
+        ]
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.785,
+      "precision_lapsed": 0.442,
+      "recall_lapsed": 0.637,
+      "accuracy": 0.707,
+      "confusion_matrix": [
+        [
+          365,
+          135
+        ],
+        [
+          61,
+          107
+        ]
+      ]
+    }
+  },
+  "best_model": "random_forest",
+  "top_features": {
+    "num__days_since_last_loan": 0.2402,
+    "num__loans_365d": 0.2214,
+    "num__loans_90d": 0.1096,
+    "num__tenure_years": 0.1036,
+    "num__overdue_rate": 0.086,
+    "num__fines_total": 0.0556,
+    "num__digital_365d": 0.0501,
+    "num__holds_365d": 0.0235,
+    "num__digital_90d": 0.0204,
+    "num__avg_rating": 0.019
+  },
+  "risk_bands": {
+    "Low": 1430,
+    "Medium": 862,
+    "High": 707
+  },
+  "segments": {
+    "Dormant": 874,
+    "Heavy readers": 868,
+    "Digital-first": 671,
+    "Occasional users": 586
+  },
+  "silhouette": 0.28547400107288257
+}

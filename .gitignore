@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+.venv/
+venv/
+.DS_Store
+*.egg-info/
+.ipynb_checkpoints/
+reports/assistant_eval.csv
+reports/live_ai_evaluation.json
